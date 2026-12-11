@@ -11,6 +11,21 @@ The site is static files only: there is no server-side code and no build step (s
 
 The chart tiles in `tiles/<chart id>/` are not kept in this repository. They must already be present on the server alongside `index.html`.
 
+### Local testing with the live tiles
+
+Because the tiles aren't in the repository, displayed charts show up blank when the site is served locally with a plain static server. To test with real tiles, use the included development server instead:
+
+```
+python3 tools/serve_local.py
+```
+
+Then open <http://localhost:8765/?atlas=all>. It serves the repository like `python3 -m http.server` does, and redirects any tile it can't find locally to the live site (`https://sea-atlases.org/maps/tiles/`). Tiles you do have locally are served first. Options:
+
+- `python3 tools/serve_local.py 9000` uses a different port.
+- `python3 tools/serve_local.py --tiles-from https://example.org/tiles/` takes missing tiles from a different server.
+
+It needs only Python 3, with no packages to install. It is a testing aid only and is not used in production.
+
 The notebooks and TSVs in `data/pipeline/` are a historical record of how the GeoJSON was built, not something you need to run.
 
 If you need to generate map tiles from georeferenced images for your project, we used [`gdal2tiles.py`](http://www.gdal.org/gdal2tiles.html), and would recommend it for other projects as well.
