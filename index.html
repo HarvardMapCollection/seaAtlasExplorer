@@ -47,9 +47,8 @@
 		<script type="text/javascript" src="js/hopscotch.js"></script>
 		<!-- bbox mapping script -->
 		<script type="text/javascript" src="js/sea_atlas_explorer.js"></script>
-
-		<!-- GeoJSON Data -->
-		<link rel="polygons" type="application/json" href="geoJson/all_atlases.geojson">
+		<!-- Loads data/, renders the sidebar lists and starts the map -->
+		<script type="text/javascript" src="js/atlas_lists.js"></script>
 
 	</head>
 	<body>
@@ -59,15 +58,11 @@
 				<li id="currentViewTab" class="active"><a href="#currentView" role="tab" title="List of sea charts in current view"><i class="fa fa-compass"></i><span class="tab-description">Current View</span></a></li>
 				<li id="selectionsTab"><a href="#selections" role="tab" title="List of charts that you've added to the current view"><i class="fa fa-check-square-o"></i><span class="tab-description">Charts Displayed</span></a><div id="chartAddedNotification"><p>Chart Added!</p><p>If you don't see it, try zooming to its location on the map.</p></div></li>
 				<li id="helpTab"><a href="#help" role="tab" title="Help with using this interface"><i class="fa fa-question"></i><span class="tab-description">How to use this site</span></a></li>
-				<li id="contactTab"><a href="#contact" role="tab" title="Contact us"><i class="fa fa-envelope-o"></i><span class="tab-description">Contact us</span></a></li>
 			</ul>
 			<div class="sidebar-content">
-				<div id="bigList" class="sidebar-pane">
-					<?php include("php/big_list_headers.php"); ?>
-				</div>
-				<div id="currentView" class="sidebar-pane active">
-					<?php include("php/current_view_headers.php"); ?>
-				</div>
+				<!-- #bigList and #currentView are filled by js/atlas_lists.js -->
+				<div id="bigList" class="sidebar-pane"></div>
+				<div id="currentView" class="sidebar-pane active"></div>
 				<div id="selections" class="sidebar-pane">
 					<h1><i class="fa fa-check-square-o"></i> Charts Displayed</h1>
 					<p>If you include a georeferenced chart in the current view, it will appear here.</p>
@@ -93,9 +88,6 @@
 					<p>We follow the <a href="https://osc.hul.harvard.edu/pdpolicy">Harvard Library Policy on Access to Digital Reproductions of Works in the Public Domain</a>. The full policy is available through the link, but a portion has been exerpted here for convenience:</p>
 					<p><em>"Harvard Library asserts no copyright over digital reproductions of works in its collections which are in the public domain, where those digital reproductions are made openly available on Harvard Library websites. To the extent that some jurisdictions grant an additional copyright in digital reproductions of such works, Harvard Library relinquishes that copyright. When digital reproductions of public domain works are made openly available on its websites, Harvard Library does not charge for permission to use those reproductions, and it does not grant or deny permission to publish or otherwise distribute them. As a matter of good scholarly practice, Harvard Library requests that patrons using Library-provided reproductions provide appropriate citation to the source of reproductions. This policy is subject to the explanation and exclusions below."</em></p>
 				</div>
-				<div id="contact" class="sidebar-pane">
-					<?php include("php/contact.php"); ?>
-				</div>
 			</div>
 		</div>
 		<div id="map" class="sidebar-map"></div>
@@ -106,14 +98,17 @@
 				<div id="chartCount"></div>
 			</div>
 		</div>
-		<?php include("php/breadcrumbs.php"); ?>
+		<div id="breadcrumb-wrapper">
+			<!-- The last part of the breadcrumb is added by js/atlas_lists.js -->
+			<div id="breadcrumb" class="container">
+				<a href="https://hcl.harvard.edu/maps/">Harvard Map Collection</a>
+				&nbsp;»&nbsp;
+				<a href="https://sea-atlases.org/">Sea Atlases</a>
+				&nbsp;»&nbsp;
+			</div>
+		</div>
 	<script type="text/javascript">
-
-	geojson_bbox()
-
-	// collapsible lists
-	$(".collapsible").collapsible();
-	$(".bigListCollapsible").collapsible();
+	start_explorer();
 	</script>
 	<script type="text/javascript" src="js/hopscotch-test.js"></script>
 	</body>

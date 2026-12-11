@@ -35,8 +35,12 @@ var toggle = function(source) {
 	};
 };
 
-// Main function
-function geojson_bbox() {
+// Main function. Called by start_explorer() (js/atlas_lists.js) once the data
+// has loaded and the sidebar lists have been rendered.
+//   data           - the chart GeoJSON (data/all_atlases.geojson)
+//   collectionList - ids of the atlases active in this view
+//   collectionInfo - atlas metadata keyed by atlas id (from data/atlases.json)
+function geojson_bbox(data, collectionList, collectionInfo) {
 	///////////
 	// SETUP //
 	///////////
@@ -92,9 +96,7 @@ function geojson_bbox() {
 	bbox_collection = {};
 	active_tile_collection_items = [];
 	display_markers = true;
-	// collectionList and collectionInfo are also available as global variables
-	// They are generated in the current_view_headers php file.
-	// This is because they use data from the atlas metadata CSV.
+	// collectionList and collectionInfo are passed in as arguments (see above).
 	// End of global metadata variables
 
 	// Global functions
@@ -122,7 +124,7 @@ function geojson_bbox() {
 	//////////////////
 	// LOADING DATA //
 	//////////////////
-	$.getJSON($('link[rel="polygons"]').attr("href"), function(data) {
+	(function() {
 		// Everything under this function should be using the geoJSON data in some way
 		// Stuff that isn't dependent on geoJSON data (features, layers, etc.) can be defined elsewhere
 		
@@ -262,7 +264,10 @@ function geojson_bbox() {
 			// map markers, and polygons.
 			// Basically, anything you want to access about a given chart will go through
 			// bbox_collection, and what's in bbox_collection is defined here.
-			var polygon = L.geoJson(feature); // feature defined by geojson
+			// Outlines are display-only (hover is handled on markers and list entries).
+			// clickable:false stops Leaflet 0.7 firing mouse events on an outline
+			// after it has been removed, which threw "mouseEventToContainerPoint of null".
+			var polygon = L.geoJson(feature, {clickable: false}); // feature defined by geojson
 			var marker = L.marker(polygon.getBounds().getCenter()); // marker at center of polygon
 			var UID = feature.properties.UNIQUE_ID; // UID from geojson properties, UNIQUE_ID
 			var idealZoom = map.getBoundsZoom(polygon.getBounds()); // ideal zoom determines what zoom level marker displays at
@@ -277,7 +282,7 @@ function geojson_bbox() {
 			// Polygon set to default style
 			polygon.setStyle(defaultPolygonStyle);
 			// Marker set to style partially determined by collectionInfo
-			// collectionInfo is defined by atlas CSV in earlier PHP
+			// collectionInfo comes from data/atlases.json
 			marker.setIcon(L.AwesomeMarkers.icon({
 				markerColor: "cadetblue",
 				icon: collectionInfo[feature.properties['collection']]['atlasIcon'],
@@ -512,8 +517,10 @@ function geojson_bbox() {
 			return returnVal;
 		};
 		var add_tile_layer_to_map = function(bbox_collection_item) {
-			// Clear bookmark link text box
-			$("#bookmark-link-text").attr("style","display:none;")
+			// Close the bookmark link box: the link it shows is now out of date.
+			// (This used to set an inline display:none, which overrode the
+			// .active class and stopped the link icon from ever reopening it.)
+			$("#bookmark-link-text").removeClass("active");
 			// Adds tile layer to map, checking first if it's already there.
 			if ($("#"+bbox_collection_item['UNIQUE_ID']+"_starred").length === 0) {
 				layerTitle = tile_layer_title_maker(bbox_collection_item);
@@ -654,7 +661,7 @@ function geojson_bbox() {
 				map.getBounds().getEast(),
 				map.getBounds().getSouth(),
 				map.getBounds().getWest()].join();
-			var activeAtlas = getURLParameter("atlas");
+			var activeAtlas = getURLParameter("atlas") || "all";
 			var baseURL = window.location.href.split("?")[0];
 			var bookmarkURL = baseURL;
 			bookmarkURL += "?atlas=" + activeAtlas;
@@ -772,5 +779,5 @@ function geojson_bbox() {
 				[60,30] // [north,east]
 			],{paddingTopLeft:[width,0]});
 		}
-	});
+	})();
 };

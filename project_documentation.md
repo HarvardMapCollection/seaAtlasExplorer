@@ -11,7 +11,7 @@ The interface was built using Javascript. Specifically, it uses the Leaflet and 
 
 The Javascript application uses several other libraries. The licenses for these libraries are included in the LICENSES folder, and are included according to the terms under which the software was provided. All of the included libraries are released under varying kinds of open source licenses which allow for their use.
 
-The application also relies on PHP for its operation. It was built in a local environment with PHP 5.5 and a server environment with PHP 5.3, and should work reliably with either.
+The application originally also relied on PHP to read the data files and render the sidebar. In 2026 that was replaced with client-side JavaScript, so the site is now static files only (see `docs/adr/0001-static-client-only-site.md`). The atlas metadata CSV became `data/atlases.json`, and the GeoJSON moved to `data/all_atlases.geojson`.
 
 The application has been developed with a git version control system in place, and currently exists both locally and (privately) on BitBucket.org.
 

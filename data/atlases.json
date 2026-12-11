@@ -1,0 +1,112 @@
+[
+    {
+        "id": "waghenaer",
+        "title": "Du miroir de la navigation",
+        "pubYear": "1590",
+        "authorFirstName": "Lucas",
+        "authorMiddleName": "Janszoon",
+        "authorLastName": "Waghenaer",
+        "description": "A general map of Europe's west coast as well as 47 detailed charts, ranging from Cadiz in the south to the White Sea in the North.",
+        "hollis": "007186903",
+        "icon": "Wa"
+    },
+    {
+        "id": "blaeu",
+        "title": "The light of navigation",
+        "pubYear": "1623",
+        "authorFirstName": "Willem",
+        "authorMiddleName": "Janszoon",
+        "authorLastName": "Blaeu",
+        "description": "Detailed instruction on celestial navigation. 41 charts for orientation to the coasts of the Netherlands, France, Spain, Portugal, the British Isles, Norway, the Baltic Sea, and the North Sea.",
+        "hollis": "001644159",
+        "icon": "Bl"
+    },
+    {
+        "id": "colom",
+        "title": "L'ardante ou flamboyante colomne de la mer",
+        "pubYear": "1633",
+        "authorFirstName": "Jacob",
+        "authorMiddleName": "",
+        "authorLastName": "Colom",
+        "description": "42 charts covering the navigation from the White Sea and Galtic to the Straits of Gibraltar.",
+        "hollis": "004937192",
+        "icon": "Co"
+    },
+    {
+        "id": "dudleyV1",
+        "title": "Dell' arcano del mare Vol. 1",
+        "pubYear": "1646",
+        "authorFirstName": "Sir Robert",
+        "authorMiddleName": "",
+        "authorLastName": "Dudley",
+        "description": "First printed English atlas of nautical charts covering all parts of the known world. It pioneered in the use of the Mercator projection.",
+        "hollis": "013319662",
+        "icon": "Du"
+    },
+    {
+        "id": "dudleyV3",
+        "title": "Dell' arcano del mare Vol. 3",
+        "pubYear": "1646",
+        "authorFirstName": "Sir Robert",
+        "authorMiddleName": "",
+        "authorLastName": "Dudley",
+        "description": "First printed English atlas of nautical charts covering all parts of the known world. It pioneered in the use of the Mercator projection.",
+        "hollis": "013319662",
+        "icon": "Du"
+    },
+    {
+        "id": "dewit",
+        "title": "Dutch Sea Atlas",
+        "pubYear": "1654",
+        "authorFirstName": "Frederik",
+        "authorMiddleName": "",
+        "authorLastName": "DeWit",
+        "description": "Small sea atlas, ranging from Spitzbergen in the north to the Cape of Good Hope in the south. It includes coasts of western Europe as well as western and southern Africa, the Caribbean, the east coast of North America, and southeast and east Asia.",
+        "hollis": "002546616",
+        "icon": "dW"
+    },
+    {
+        "id": "goos",
+        "title": "Le grand & nouveau miroir ou flambeau de la mer",
+        "pubYear": "1662",
+        "authorFirstName": "Pieter",
+        "authorMiddleName": "",
+        "authorLastName": "Goos",
+        "description": "Reproduced here, the first two parts focus on western and northern navigation, including the British Isles, the Netherlands, France, the Iberian Peninsula, and the Canary Islands.",
+        "hollis": "005633462",
+        "icon": "Go"
+    },
+    {
+        "id": "keulenV1",
+        "title": "De nieuwe groote lichtende zee-fakkel Vol. 1",
+        "pubYear": "1734",
+        "authorFirstName": "Gerard",
+        "authorMiddleName": "van",
+        "authorLastName": "Keulen",
+        "description": "In its time the most comprehensive pilot book available. The two volumes displayed here focus on the Baltic and the North Sea, the British Isles, the Channel, the Iberian Peninsula, and the Canary Islands.",
+        "hollis": "006848674",
+        "icon": "Ke"
+    },
+    {
+        "id": "keulenV2",
+        "title": "De nieuwe groote lichtende zee-fakkel Vol. 2",
+        "pubYear": "1734",
+        "authorFirstName": "Gerard",
+        "authorMiddleName": "van",
+        "authorLastName": "Keulen",
+        "description": "In its time the most comprehensive pilot book available. The two volumes displayed here focus on the Baltic and the North Sea, the British Isles, the Channel, the Iberian Peninsula, and the Canary Islands.",
+        "hollis": "006848674",
+        "icon": "Ke"
+    },
+    {
+        "id": "renard",
+        "title": "Atlas van zeevaert en koophandel door de geheele weereldt",
+        "pubYear": "1745",
+        "authorFirstName": "Louis",
+        "authorMiddleName": "",
+        "authorLastName": "Renard",
+        "description": "This atlas was intended for actual use at sea as well as armchair consultation. Although it only contains 32 charts, it offers global coverage from pole to pole, including the coasts of Africa, Asia, and the Americas.",
+        "hollis": "006695225",
+        "icon": "Re"
+    }
+]
