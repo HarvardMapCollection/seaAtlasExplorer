@@ -6,17 +6,13 @@
 
 		<!-- Stylesheets -->
 		<!-- Leaflet Stylesheet -->
-		<link rel="stylesheet" type="text/css" href="https://unpkg.com/leaflet@0.7.3/dist/leaflet.css"
-			integrity="sha384-gnyrAoIOt/4fOO7ZS4MVNUkQl0QlEdzA6z3r/GGT4VO6x+EX/iHjeTsq1jGYVgaB"
-			crossorigin="anonymous" />
+		<link rel="stylesheet" type="text/css" href="lib/leaflet-0.7.3/leaflet.css">
 		<!-- Leaflet Sidebar Stylesheet -->
 		<link rel="stylesheet" type="text/css" href="css/leaflet-sidebar.css">
 		<!-- Leaflet Awesome Markers -->
 		<link rel="stylesheet" type="text/css" href="css/leaflet.awesome-markers.css">
 		<!-- Font Awesome by Dave Gandy - https://fontawesome.com -->
-		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.1.0/css/font-awesome.min.css"
-			integrity="sha384-X7L1bhgb36bF1iFvaqvhgpaGpayKM+vXNNYRlF89BFA5s3vi1qZ8EX9086RlZjy1"
-			crossorigin="anonymous">
+		<link rel="stylesheet" type="text/css" href="lib/font-awesome-4.1.0/css/font-awesome.min.css">
 		<!-- collapsible.js css -->
 		<link rel="stylesheet" type="text/css" href="css/collapse.css">
 		<!-- Tour CSS -->
@@ -28,23 +24,21 @@
 
 		<!-- Javascript -->
 		<!-- Leaflet -->
-		<script type="text/javascript" src="https://unpkg.com/leaflet@0.7.3/dist/leaflet.js"
-			integrity="sha384-dhhyEQPTkSEQ4ADdQCtVl4jFLyvI7S128IW4r59eZ0438I+x3tmktN6DWLdplZUr"
-			crossorigin="anonymous"></script>
+		<script type="text/javascript" src="lib/leaflet-0.7.3/leaflet.js"></script>
 		<!-- Leaflet Sidebar -->
 		<script type="text/javascript" src="js/leaflet-sidebar.js"></script>
 		<!-- Leaflet Awesome Markers -->
 		<script type="text/javascript" src="js/leaflet.awesome-markers.js"></script>
 		<!-- jQuery -->
-		<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"
-			integrity="sha384-E7gp+UYBLS2XewcxoJbfi0UpGMHSvt9XyI9bH4YIw5GDGW8AlC+2J7bVBBlMFC6p"
-			crossorigin="anonymous"></script>
+		<script type="text/javascript" src="lib/jquery-2.1.3/jquery.min.js"></script>
 		<!-- jQuery collapsible lists -->
 		<script type="text/javascript" src="js/jquery.collapsible.js"></script>
 		<!-- Javascript big integer library (vendored from big-integer 1.6.52) -->
 		<script type="text/javascript" src="js/BigInteger-1.6.52.min.js"></script>
 		<!-- Tour js -->
 		<script type="text/javascript" src="js/hopscotch.js"></script>
+		<!-- Switches Base Map when one can't load -->
+		<script type="text/javascript" src="js/basemap_fallback.js"></script>
 		<!-- bbox mapping script -->
 		<script type="text/javascript" src="js/sea_atlas_explorer.js"></script>
 		<!-- Loads data/, renders the sidebar lists and starts the map -->
@@ -85,7 +79,7 @@
 					<p><strong>How do I minimize the sidebar?</strong><br/>To minimize the sidebar, just click the currently active tab title. To bring it back, click one of the sidebar icons.</p>
 					<p><strong>How do I change the base map?</strong><br/>There is a layer control in the top right corner of the map. When you hover over it with your mouse, you'll see a list of base layers that you can switch to.</p>
 					<h3>Can I use images from this site?</h3>
-					<p>We follow the <a href="https://osc.hul.harvard.edu/pdpolicy">Harvard Library Policy on Access to Digital Reproductions of Works in the Public Domain</a>. The full policy is available through the link, but a portion has been exerpted here for convenience:</p>
+					<p>We follow the <a href="https://library.harvard.edu/about/policies/policy-access-digital-reproductions-works-public-domain">Harvard Library Policy on Access to Digital Reproductions of Works in the Public Domain</a>. The full policy is available through the link, but a portion has been exerpted here for convenience:</p>
 					<p><em>"Harvard Library asserts no copyright over digital reproductions of works in its collections which are in the public domain, where those digital reproductions are made openly available on Harvard Library websites. To the extent that some jurisdictions grant an additional copyright in digital reproductions of such works, Harvard Library relinquishes that copyright. When digital reproductions of public domain works are made openly available on its websites, Harvard Library does not charge for permission to use those reproductions, and it does not grant or deny permission to publish or otherwise distribute them. As a matter of good scholarly practice, Harvard Library requests that patrons using Library-provided reproductions provide appropriate citation to the source of reproductions. This policy is subject to the explanation and exclusions below."</em></p>
 				</div>
 			</div>
@@ -101,7 +95,7 @@
 		<div id="breadcrumb-wrapper">
 			<!-- The last part of the breadcrumb is added by js/atlas_lists.js -->
 			<div id="breadcrumb" class="container">
-				<a href="https://hcl.harvard.edu/maps/">Harvard Map Collection</a>
+				<a href="https://library.harvard.edu/libraries/harvard-map-collection">Harvard Map Collection</a>
 				&nbsp;»&nbsp;
 				<a href="https://sea-atlases.org/">Sea Atlases</a>
 				&nbsp;»&nbsp;

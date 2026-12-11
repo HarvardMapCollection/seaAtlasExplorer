@@ -64,7 +64,7 @@ var atlas_section_start = function(atlas, dynamic, multi) {
 	html += "<div id=\"" + id + (dynamic ? "CurrentContent" : "MainContent") + "\"" + (multi ? "" : " style=\"display:block;\"") + ">";
 	html += "<div class=\"atlasDescription\">";
 	html += "<p>" + escape_html(atlas.description) + "</p>";
-	html += "<p><a href=\"https://id.lib.harvard.edu/aleph/" + escape_html(atlas.hollis) + "/catalog\">View this atlas in the Library Catalog (HOLLIS)</a></p>";
+	html += "<p><a href=\"" + escape_html(hollis_record_url(atlas.hollis)) + "\">View this atlas in the Library Catalog (HOLLIS)</a></p>";
 	html += "<p class=\"view-chart-column-label\">View chart</p>";
 	html += "</div>";
 	return html;

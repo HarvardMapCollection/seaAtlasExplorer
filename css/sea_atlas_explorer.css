@@ -1,5 +1,5 @@
 /* Page-wide */
-@import url(http://fonts.googleapis.com/css?family=Cinzel:400,700|Lusitana:400,700);
+@import url(../lib/fonts/fonts.css);
 
 body {
 	margin: 0;
