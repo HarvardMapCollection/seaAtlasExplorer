@@ -28,6 +28,12 @@ var eraseCookie = function(name) {
 var getURLParameter = function(name) {
     return decodeURIComponent((new RegExp('[?|&]' + name + '=' + '([^&;]+?)(&|#|;|$)').exec(location.search)||[,""])[1].replace(/\+/g, '%20'))||null;
 }
+// Permanent link to a record in the Library Catalog (HOLLIS).
+// Harvard moved from the Aleph catalog to Alma in 2022; an Alma record id
+// is the old 9-digit HOLLIS number wrapped as 99<number>0203941.
+var hollis_record_url = function(hollisNumber) {
+	return "https://id.lib.harvard.edu/alma/99" + hollisNumber + "0203941/catalog";
+};
 var toggle = function(source) {
 	checkboxes = document.getElementsByClassName('filterControl');
 	for(var i=0, n=checkboxes.length;i<n;i++) {
@@ -90,6 +96,15 @@ function geojson_bbox(data, collectionList, collectionInfo) {
 
 	// Adds initial base layer
 	Stamen_Watercolor.addTo(map);
+	// If a Base Map can't load (lapsed key, retired service), switch to the
+	// next one. Keyless providers come straight after the default.
+	enable_basemap_fallback(map, [
+		Stamen_Watercolor,
+		OpenStreetMap_Mapnik,
+		Esri_WorldImagery,
+		Esri_NatGeoWorldMap,
+		Stamen_Toner
+	]);
 
 	// Global metadata variables
 	GLOBAL_SEARCH_ID = 0;
@@ -215,7 +230,7 @@ function geojson_bbox(data, collectionList, collectionInfo) {
 			};
 			description += "<h3 class=\"chart-scope\">"+bbox_collection_item['geographic_scope']+"</h3>";
 			description += "<div id=\"infobox-metadata\">"
-			description += "<p class=\"collectionName\"><a title=\"Library Catalog (HOLLIS) link\" href=\"https://id.lib.harvard.edu/aleph/"+bbox_collection_item.HOLLIS+"/catalog\">"+collectionInfo[bbox_collection_item['collection']]["prettyTitle"]+"</a></p>";
+			description += "<p class=\"collectionName\"><a title=\"Library Catalog (HOLLIS) link\" href=\""+hollis_record_url(bbox_collection_item.HOLLIS)+"\">"+collectionInfo[bbox_collection_item['collection']]["prettyTitle"]+"</a></p>";
 			description += "<p>"
 			description += "<span class=\"authorName\">"
 			description += collectionInfo[bbox_collection_item['collection']]["authorLastName"]
@@ -240,7 +255,6 @@ function geojson_bbox(data, collectionList, collectionInfo) {
 				if (bbox_collection_item.SEQUENCE!==null) {
 					description += "<p><a href=\"https://nrs.harvard.edu/"+bbox_collection_item.atlasURN+"?n="+bbox_collection_item.SEQUENCE+"\"><i class=\"fa fa-external-link infobox-left-box\"></i>View chart in atlas</a></p>\n"
 				}
-				// description += "<p><a href=\"http://id.lib.harvard.edu/aleph/"+bbox_collection_item.HOLLIS+"/catalog\">Library Catalog (HOLLIS) record</a></p>\n";
 				description += "<p><a href=\"https://nrs.harvard.edu/"+bbox_collection_item.URN+"\"><i class=\"fa fa-external-link infobox-left-box\"></i>Permalink</a></p>\n"
 				description += "</div>"
 				description += "<div id=\"reset-highlight\"><i class=\"fa fa-times\"></i></div>"
