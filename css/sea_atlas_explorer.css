@@ -493,34 +493,3 @@ input[type=checkbox]:checked + label:before { content: "\f046"; } /* checked ico
 	text-align: left;
 	padding-left: 0.3em;
 }
-
-/* Contact Form */
-
-#form1 input[type=text] {
-	border: 1px solid #555;
-	font-size: 9pt;
-	padding: 0.5em;
-}
-input#name, input#from, input#subject {
-	width: 200px;
-}
-input#verif_box {
-	width:75px;
-}
-textarea#message {
-	width: 350px;
-}
-#form1 input[type=submit] {
-    background:rgba(30,32,30,0.8);
-    border: none;
-    -webkit-border-radius: 6px;
-    -moz-border-radius: 6px;
-    border-radius: 6px;
-    color: #fff;
-    cursor: pointer;
-    font-family: 'Cinzel', Georgia, serif;
-    margin: 2em auto 1.5em;
-    padding: 0.5em;
-    text-transform: lowercase;
-    width: 150px;
-}

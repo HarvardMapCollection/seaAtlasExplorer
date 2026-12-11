@@ -58,7 +58,7 @@ main_tour = {
       }
     },
     {
-      target: $("#bigList .collapseL1")[0],
+      target: null, // first atlas heading; set once the lists render (see below)
       title: 'Atlases',
       content: '<p>Each atlas title is clickable, expanding into a list of charts like this one.</p><p>You can hover over them to see their extent on the map, or click on them to zoom to their location.</p><p>You can also click the checkboxes to the right to view georeferenced images on the map.</p>',
       placement: 'right',
@@ -131,10 +131,15 @@ main_tour = {
 
 $("#start-tour").on("click",function() {hopscotch.startTour(main_tour)})
 
-if (readCookie('tourCompleted')) {
-  // Initial site tour complete, nothing to do.
-} else {
-  createCookie('tourCompleted',true,30)
-  hopscotch.startTour(main_tour)
-}
+// The sidebar lists are rendered by js/atlas_lists.js after the data loads,
+// so the tour can only point at them, and start, once that has happened.
+document.addEventListener("sea-atlas-explorer:ready", function() {
+  main_tour.steps[2].target = $("#bigList .collapseL1")[0];
+  if (readCookie('tourCompleted')) {
+    // Initial site tour complete, nothing to do.
+  } else {
+    createCookie('tourCompleted',true,30)
+    hopscotch.startTour(main_tour)
+  }
+});
 // Final note: sea_atlas_explorer.js contains one reference to hopscotch, to clear any active tours on window unload.
